@@ -1,0 +1,2340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASL 2 Quiz - Lessons 5 and 6</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .student-info {
+            padding: 25px 30px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .student-info label {
+            font-weight: 600;
+            color: #495057;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .student-info input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #dee2e6;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .student-info input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .directions {
+            padding: 25px 30px;
+            background: #fff3cd;
+            border-left: 5px solid #ffc107;
+            margin: 20px 30px;
+            border-radius: 8px;
+        }
+
+        .directions strong {
+            color: #856404;
+            font-size: 1.1rem;
+        }
+
+        .directions p {
+            color: #856404;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+        .questions-container {
+            padding: 20px 30px;
+        }
+
+        .question-block {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+        }
+
+        .question-block:hover {
+            border-color: #667eea;
+            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+        }
+
+        .question-number {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 35px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .question-text {
+            font-size: 1.05rem;
+            color: #212529;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            display: inline;
+        }
+
+        .choices {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 15px;
+        }
+
+        .choice {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            background: white;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .choice:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+
+        .choice input[type="radio"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .choice label {
+            cursor: pointer;
+            font-size: 0.95rem;
+            color: #495057;
+            flex: 1;
+        }
+
+        .choice.correct {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .choice.incorrect {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .choice.selected-correct {
+            border-color: #28a745;
+            background: #c3e6cb;
+            box-shadow: 0 0 0 2px #28a745;
+        }
+
+        .choice.selected-wrong {
+            border-color: #dc3545;
+            background: #f5c6cb;
+            box-shadow: 0 0 0 2px #dc3545;
+        }
+
+        .submit-section {
+            padding: 30px;
+            text-align: center;
+            background: #f8f9fa;
+            border-top: 2px solid #e9ecef;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .btn-submit:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .result-section {
+            display: none;
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+
+        .result-section.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .score-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: white;
+            margin: 20px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+        }
+
+        .score-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+
+        .answer-key {
+            display: none;
+            padding: 30px;
+            background: #f8f9fa;
+        }
+
+        .answer-key.show {
+            display: block;
+            animation: slideDown 0.5s ease;
+        }
+
+        .answer-key h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .key-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+        }
+
+        .key-item {
+            padding: 10px;
+            background: white;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px solid #dee2e6;
+        }
+
+        .key-item.correct-answer {
+            border-color: #28a745;
+            background: #d4edda;
+        }
+
+        .key-item.wrong-answer {
+            border-color: #dc3545;
+            background: #f8d7da;
+        }
+
+        .key-item .q-num {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .key-item .q-ans {
+            font-size: 1.1rem;
+            color: #495057;
+        }
+
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            transition: all 0.3s;
+        }
+
+        .scroll-top.show {
+            display: flex;
+        }
+
+        .scroll-top:hover {
+            background: #764ba2;
+            transform: translateY(-3px);
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 5px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s;
+            z-index: 1000;
+        }
+
+        @media (max-width: 600px) {
+            .choices {
+                grid-template-columns: 1fr;
+            }
+            .student-info {
+                grid-template-columns: 1fr;
+            }
+            .key-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .header h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1>ASL 2 Quiz for Lessons 5 and 6</h1>
+            <p>Multiple-Choice Test (80 Items)</p>
+        </div>
+
+        <div class="student-info">
+            <div>
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter your full name">
+            </div>
+            <div>
+                <label for="studentSection">Section/Year:</label>
+                <input type="text" id="studentSection" placeholder="Enter your section">
+            </div>
+        </div>
+
+        <div class="directions">
+            <strong>Directions:</strong>
+            <p>Read each item carefully. Each item presents a scenario related to assessment in education. Choose the BEST answer from the given choices. Select the letter of your answer by clicking on the choice. Good luck!</p>
+        </div>
+
+        <form id="quizForm">
+            <div class="questions-container" id="questionsContainer">
+                <div class="question-block" id="q1">
+                    <span class="question-number">1</span>
+                    <span class="question-text">A teacher records students' rubric scores, observation notes, and performance outputs in a spreadsheet to keep track of their progress. What process is being applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q1" id="q1_a" value="a">
+                            <label for="q1_a">a. Interpreting data</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q1" id="q1_b" value="b">
+                            <label for="q1_b">b. Organizing Assessment Data</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q1" id="q1_c" value="c">
+                            <label for="q1_c">c. Evaluating data</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q1" id="q1_d" value="d">
+                            <label for="q1_d">d. Tabulating data</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q2">
+                    <span class="question-number">2</span>
+                    <span class="question-text">After collecting test scores, a teacher computes the class average and identifies how many students fall under each performance level. What step is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q2" id="q2_a" value="a">
+                            <label for="q2_a">a. Data Interpretation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q2" id="q2_b" value="b">
+                            <label for="q2_b">b. Data Evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q2" id="q2_c" value="c">
+                            <label for="q2_c">c. Data Summarization</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q2" id="q2_d" value="d">
+                            <label for="q2_d">d. Data Analysis</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q3">
+                    <span class="question-number">3</span>
+                    <span class="question-text">A teacher groups students' results based on skills such as comprehension, vocabulary, and grammar to better understand performance. What is the purpose of this practice?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q3" id="q3_a" value="a">
+                            <label for="q3_a">a. Align results with learning targets</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q3" id="q3_b" value="b">
+                            <label for="q3_b">b. Tabulating raw scores</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q3" id="q3_c" value="c">
+                            <label for="q3_c">c. Data interpretation and analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q3" id="q3_d" value="d">
+                            <label for="q3_d">d. Group data according to categories</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q4">
+                    <span class="question-number">4</span>
+                    <span class="question-text">After analyzing test results, a teacher notices that most students performed poorly on a specific item and decides to review that topic. What process is being demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q4" id="q4_a" value="a">
+                            <label for="q4_a">a. Data Processing</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q4" id="q4_b" value="b">
+                            <label for="q4_b">b. Data Appreciation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q4" id="q4_c" value="c">
+                            <label for="q4_c">c. Test item evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q4" id="q4_d" value="d">
+                            <label for="q4_d">d. Item analysis</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q5">
+                    <span class="question-number">5</span>
+                    <span class="question-text">A teacher compares student scores with the intended learning competencies to determine if mastery has been achieved. What is this an example of?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q5" id="q5_a" value="a">
+                            <label for="q5_a">a. Raw scores analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q5" id="q5_b" value="b">
+                            <label for="q5_b">b. Comparing Against Standards</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q5" id="q5_c" value="c">
+                            <label for="q5_c">c. Data Organization</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q5" id="q5_d" value="d">
+                            <label for="q5_d">d. Student learning evaluation</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q6">
+                    <span class="question-number">6</span>
+                    <span class="question-text">After reviewing assessment data, a teacher identifies students who need additional support and organizes them into small groups for targeted instruction. What instructional decision is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q6" id="q6_a" value="a">
+                            <label for="q6_a">a. Remedial</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q6" id="q6_b" value="b">
+                            <label for="q6_b">b. Enrichment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q6" id="q6_c" value="c">
+                            <label for="q6_c">c. Evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q6" id="q6_d" value="d">
+                            <label for="q6_d">d. Diagnostic</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q7">
+                    <span class="question-number">7</span>
+                    <span class="question-text">A teacher gives advanced tasks to students who consistently score above expectations in assessments. What type of instructional decision is being applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q7" id="q7_a" value="a">
+                            <label for="q7_a">a. Remedial Instruction</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q7" id="q7_b" value="b">
+                            <label for="q7_b">b. Enrichment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q7" id="q7_c" value="c">
+                            <label for="q7_c">c. Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q7" id="q7_d" value="d">
+                            <label for="q7_d">d. Feedback</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q8">
+                    <span class="question-number">8</span>
+                    <span class="question-text">A teacher decides to slow down the lesson pacing and include more examples after noticing that many students are struggling with the topic. What is this an example of?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q8" id="q8_a" value="a">
+                            <label for="q8_a">a. Instructional decision</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q8" id="q8_b" value="b">
+                            <label for="q8_b">b. Instructional Adjustment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q8" id="q8_c" value="c">
+                            <label for="q8_c">c. Teaching Evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q8" id="q8_d" value="d">
+                            <label for="q8_d">d. Teaching-learning Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q9">
+                    <span class="question-number">9</span>
+                    <span class="question-text">A teacher tells a student, 'Your answer is correct, but you need to explain your reasoning more clearly in step 2.' What type of feedback is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q9" id="q9_a" value="a">
+                            <label for="q9_a">a. Analytic Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q9" id="q9_b" value="b">
+                            <label for="q9_b">b. Specific Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q9" id="q9_c" value="c">
+                            <label for="q9_c">c. Evaluative Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q9" id="q9_d" value="d">
+                            <label for="q9_d">d. Descriptive Feedback</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q10">
+                    <span class="question-number">10</span>
+                    <span class="question-text">A teacher provides feedback immediately after a quiz while students are still working on improving their understanding. Which characteristic of effective feedback is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q10" id="q10_a" value="a">
+                            <label for="q10_a">a. Specificity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q10" id="q10_b" value="b">
+                            <label for="q10_b">b. Flexibility</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q10" id="q10_c" value="c">
+                            <label for="q10_c">c. Accuracy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q10" id="q10_d" value="d">
+                            <label for="q10_d">d. Timeliness</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q11">
+                    <span class="question-number">11</span>
+                    <span class="question-text">A teacher uses graphs to track students' performance over several weeks and identifies who is improving or falling behind. What process is being used?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q11" id="q11_a" value="a">
+                            <label for="q11_a">a. Learning Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q11" id="q11_b" value="b">
+                            <label for="q11_b">b. Progress Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q11" id="q11_c" value="c">
+                            <label for="q11_c">c. Learning Observation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q11" id="q11_d" value="d">
+                            <label for="q11_d">d. Teaching Improvement</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q12">
+                    <span class="question-number">12</span>
+                    <span class="question-text">A teacher gives weekly exit slips to check understanding and uses the results to adjust the next lesson. What method is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q12" id="q12_a" value="a">
+                            <label for="q12_a">a. Comprehension Checking</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q12" id="q12_b" value="b">
+                            <label for="q12_b">b. Monitoring Learning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q12" id="q12_c" value="c">
+                            <label for="q12_c">c. Formative Assessment for Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q12" id="q12_d" value="d">
+                            <label for="q12_d">d. Learning Engagement Monitoring</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q13">
+                    <span class="question-number">13</span>
+                    <span class="question-text">A student maintains a journal tracking their own performance and reflects on areas for improvement. What skill is being developed?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q13" id="q13_a" value="a">
+                            <label for="q13_a">a. Metacognitive Awareness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q13" id="q13_b" value="b">
+                            <label for="q13_b">b. Assessment as Learning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q13" id="q13_c" value="c">
+                            <label for="q13_c">c. Engagement Tracking</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q13" id="q13_d" value="d">
+                            <label for="q13_d">d. Self-regulated Learning</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q14">
+                    <span class="question-number">14</span>
+                    <span class="question-text">A teacher reviews assessment data and notices that most students misunderstand a key concept. What is the most appropriate next step?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q14" id="q14_a" value="a">
+                            <label for="q14_a">a. Reteach the lesson</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q14" id="q14_b" value="b">
+                            <label for="q14_b">b. Use a learning incentive strategy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q14" id="q14_c" value="c">
+                            <label for="q14_c">c. Adjust teaching strategies</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q14" id="q14_d" value="d">
+                            <label for="q14_d">d. Give an interesting test</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q15">
+                    <span class="question-number">15</span>
+                    <span class="question-text">A teacher uses assessment data not just to record grades but to improve instruction and support student learning. What principle does this reflect?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q15" id="q15_a" value="a">
+                            <label for="q15_a">a. Reflecting Teaching</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q15" id="q15_b" value="b">
+                            <label for="q15_b">b. Data-Driven Decision Making</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q15" id="q15_c" value="c">
+                            <label for="q15_c">c. Reflective Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q15" id="q15_d" value="d">
+                            <label for="q15_d">d. Standardized Teaching</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q16">
+                    <span class="question-number">16</span>
+                    <span class="question-text">A teacher explains to a parent that their child is improving in writing but still needs to work on organizing ideas, using simple and clear language instead of technical terms. Which practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q16" id="q16_a" value="a">
+                            <label for="q16_a">a. Effective Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q16" id="q16_b" value="b">
+                            <label for="q16_b">b. Ethical Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q16" id="q16_c" value="c">
+                            <label for="q16_c">c. Clear Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q16" id="q16_d" value="d">
+                            <label for="q16_d">d. Explicit Feedback</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q17">
+                    <span class="question-number">17</span>
+                    <span class="question-text">During a parent-teacher conference, a teacher presents student work samples, rubric scores, and observations to explain performance. What reporting practice is being applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q17" id="q17_a" value="a">
+                            <label for="q17_a">a. Presenting Evidence</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q17" id="q17_b" value="b">
+                            <label for="q17_b">b. Effective Assessment Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q17" id="q17_c" value="c">
+                            <label for="q17_c">c. Explicit Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q17" id="q17_d" value="d">
+                            <label for="q17_d">d. Performance Communication</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q18">
+                    <span class="question-number">18</span>
+                    <span class="question-text">A teacher focuses on what a learner can improve and provides suggestions for next steps instead of only reporting the final grade. What principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q18" id="q18_a" value="a">
+                            <label for="q18_a">a. Growth-Oriented Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q18" id="q18_b" value="b">
+                            <label for="q18_b">b. Effective learning support</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q18" id="q18_c" value="c">
+                            <label for="q18_c">c. Learning Scaffold</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q18" id="q18_d" value="d">
+                            <label for="q18_d">d. Learning Assist</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q19">
+                    <span class="question-number">19</span>
+                    <span class="question-text">A teacher shares a student's assessment results only with the student and their parents, not with other classmates. Which ethical principle is upheld?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q19" id="q19_a" value="a">
+                            <label for="q19_a">a. Privacy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q19" id="q19_b" value="b">
+                            <label for="q19_b">b. Secrecy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q19" id="q19_c" value="c">
+                            <label for="q19_c">c. Confidentiality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q19" id="q19_d" value="d">
+                            <label for="q19_d">d. Ethical Practice in reporting</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q20">
+                    <span class="question-number">20</span>
+                    <span class="question-text">A teacher ensures that test items do not favor any cultural group and provides equal opportunities for all learners to succeed. What ethical principle is applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q20" id="q20_a" value="a">
+                            <label for="q20_a">a. Equity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q20" id="q20_b" value="b">
+                            <label for="q20_b">b. Fairness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q20" id="q20_c" value="c">
+                            <label for="q20_c">c. Balance</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q20" id="q20_d" value="d">
+                            <label for="q20_d">d. Sensitivity</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q21">
+                    <span class="question-number">21</span>
+                    <span class="question-text">A teacher double-checks all recorded scores before submitting final grades to ensure there are no errors. Which ethical principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q21" id="q21_a" value="a">
+                            <label for="q21_a">a. Item Correctness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q21" id="q21_b" value="b">
+                            <label for="q21_b">b. Error-checking</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q21" id="q21_c" value="c">
+                            <label for="q21_c">c. Item Quality Assurance</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q21" id="q21_d" value="d">
+                            <label for="q21_d">d. Accuracy</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q22">
+                    <span class="question-number">22</span>
+                    <span class="question-text">A teacher adapts assessment tasks to accommodate a learner with special needs to ensure fair participation. What principle is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q22" id="q22_a" value="a">
+                            <label for="q22_a">a. Equality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q22" id="q22_b" value="b">
+                            <label for="q22_b">b. Fairness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q22" id="q22_c" value="c">
+                            <label for="q22_c">c. Cultural Sensitivity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q22" id="q22_d" value="d">
+                            <label for="q22_d">d. Equity</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q23">
+                    <span class="question-number">23</span>
+                    <span class="question-text">A teacher clearly explains to students how their grades are computed and provides rubrics before assessment. What ethical practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q23" id="q23_a" value="a">
+                            <label for="q23_a">a. Accuracy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q23" id="q23_b" value="b">
+                            <label for="q23_b">b. Transparency</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q23" id="q23_c" value="c">
+                            <label for="q23_c">c. Integrity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q23" id="q23_d" value="d">
+                            <label for="q23_d">d. Standardization</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q24">
+                    <span class="question-number">24</span>
+                    <span class="question-text">A teacher collects students' essays, projects, and reflections over time and organizes them into a structured collection to show progress. What is this called?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q24" id="q24_a" value="a">
+                            <label for="q24_a">a. Portfolio</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q24" id="q24_b" value="b">
+                            <label for="q24_b">b. Progress Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q24" id="q24_c" value="c">
+                            <label for="q24_c">c. Learning support</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q24" id="q24_d" value="d">
+                            <label for="q24_d">d. Performance file</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q25">
+                    <span class="question-number">25</span>
+                    <span class="question-text">A teacher keeps records of scores, observation notes, and student outputs for future reference and reporting. What practice is being applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q25" id="q25_a" value="a">
+                            <label for="q25_a">a. Learning Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q25" id="q25_b" value="b">
+                            <label for="q25_b">b. Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q25" id="q25_c" value="c">
+                            <label for="q25_c">c. Learning record keeping</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q25" id="q25_d" value="d">
+                            <label for="q25_d">d. Documentation</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q26">
+                    <span class="question-number">26</span>
+                    <span class="question-text">A teacher reviews assessment results and asks, 'Did my test measure the intended learning outcomes?' What process is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q26" id="q26_a" value="a">
+                            <label for="q26_a">a. Evaluative Teaching</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q26" id="q26_b" value="b">
+                            <label for="q26_b">b. Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q26" id="q26_c" value="c">
+                            <label for="q26_c">c. Teaching Performance Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q26" id="q26_d" value="d">
+                            <label for="q26_d">d. Teaching improvement</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q27">
+                    <span class="question-number">27</span>
+                    <span class="question-text">After noticing that students performed poorly in an assessment, a teacher revises the test items and improves instruction. What is being demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q27" id="q27_a" value="a">
+                            <label for="q27_a">a. Ethical Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q27" id="q27_b" value="b">
+                            <label for="q27_b">b. Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q27" id="q27_c" value="c">
+                            <label for="q27_c">c. Data Utilization</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q27" id="q27_d" value="d">
+                            <label for="q27_d">d. Teaching Standardization</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q28">
+                    <span class="question-number">28</span>
+                    <span class="question-text">A teacher conducts a conference where both the learner and parent can ask questions and discuss progress. What communication strategy is used?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q28" id="q28_a" value="a">
+                            <label for="q28_a">a. One-way Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q28" id="q28_b" value="b">
+                            <label for="q28_b">b. Three-way Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q28" id="q28_c" value="c">
+                            <label for="q28_c">c. Two-way Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q28" id="q28_d" value="d">
+                            <label for="q28_d">d. Standard Communication</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q29">
+                    <span class="question-number">29</span>
+                    <span class="question-text">A teacher avoids designing lessons solely focused on passing a test and instead emphasizes meaningful learning. What unethical practice is being avoided?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q29" id="q29_a" value="a">
+                            <label for="q29_a">a. Teaching to the Test</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q29" id="q29_b" value="b">
+                            <label for="q29_b">b. Teaching for Grade</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q29" id="q29_c" value="c">
+                            <label for="q29_c">c. Misalignment in teaching practices</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q29" id="q29_d" value="d">
+                            <label for="q29_d">d. Rote Memorization</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q30">
+                    <span class="question-number">30</span>
+                    <span class="question-text">A teacher regularly updates assessment methods based on new educational research and standards. What professional practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q30" id="q30_a" value="a">
+                            <label for="q30_a">a. Research-based Teaching</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q30" id="q30_b" value="b">
+                            <label for="q30_b">b. Continuous Professional Improvement</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q30" id="q30_c" value="c">
+                            <label for="q30_c">c. Professional Upgrading</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q30" id="q30_d" value="d">
+                            <label for="q30_d">d. Continuing Education</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q31">
+                    <span class="question-number">31</span>
+                    <span class="question-text">A teacher creates a visual chart showing the frequency distribution of student scores across different performance levels. What data organization technique is used?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q31" id="q31_a" value="a">
+                            <label for="q31_a">a. Data Tabulation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q31" id="q31_b" value="b">
+                            <label for="q31_b">b. Frequency Distribution</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q31" id="q31_c" value="c">
+                            <label for="q31_c">c. Performance Ranking</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q31" id="q31_d" value="d">
+                            <label for="q31_d">d. Score Grouping</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q32">
+                    <span class="question-number">32</span>
+                    <span class="question-text">During a faculty meeting, a teacher presents data showing that 70% of students achieved mastery in reading comprehension while 30% need remediation. What type of data use is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q32" id="q32_a" value="a">
+                            <label for="q32_a">a. Data Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q32" id="q32_b" value="b">
+                            <label for="q32_b">b. Data Interpretation for Decision Making</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q32" id="q32_c" value="c">
+                            <label for="q32_c">c. Progress Monitoring</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q32" id="q32_d" value="d">
+                            <label for="q32_d">d. Outcome Evaluation</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q33">
+                    <span class="question-number">33</span>
+                    <span class="question-text">A teacher notices from quarterly assessment data that a student's math performance has steadily declined over three grading periods. What should the teacher do first?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q33" id="q33_a" value="a">
+                            <label for="q33_a">a. Refer the student to a guidance counselor</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q33" id="q33_b" value="b">
+                            <label for="q33_b">b. Conduct a diagnostic assessment to identify specific learning gaps</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q33" id="q33_c" value="c">
+                            <label for="q33_c">c. Assign extra homework</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q33" id="q33_d" value="d">
+                            <label for="q33_d">d. Contact the parents immediately</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q34">
+                    <span class="question-number">34</span>
+                    <span class="question-text">A teacher uses a spreadsheet to convert raw scores into percentage scores and then assigns performance levels based on a rubric. What is this process called?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q34" id="q34_a" value="a">
+                            <label for="q34_a">a. Data Coding</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q34" id="q34_b" value="b">
+                            <label for="q34_b">b. Data Transformation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q34" id="q34_c" value="c">
+                            <label for="q34_c">c. Score Conversion</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q34" id="q34_d" value="d">
+                            <label for="q34_d">d. Performance Calibration</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q35">
+                    <span class="question-number">35</span>
+                    <span class="question-text">A teacher groups assessment results by learning competency (e.g., critical thinking, problem-solving, communication) rather than by test item. Why is this approach more useful?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q35" id="q35_a" value="a">
+                            <label for="q35_a">a. It simplifies grade computation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q35" id="q35_b" value="b">
+                            <label for="q35_b">b. It provides clearer insight into specific skill mastery</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q35" id="q35_c" value="c">
+                            <label for="q35_c">c. It reduces paperwork</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q35" id="q35_d" value="d">
+                            <label for="q35_d">d. It makes reporting faster</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q36">
+                    <span class="question-number">36</span>
+                    <span class="question-text">After analyzing formative assessment data, a teacher realizes that most students struggle with inferential comprehension. What is the best data-driven response?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q36" id="q36_a" value="a">
+                            <label for="q36_a">a. Give a easier reading test</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q36" id="q36_b" value="b">
+                            <label for="q36_b">b. Design targeted mini-lessons on making inferences</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q36" id="q36_c" value="c">
+                            <label for="q36_c">c. Reduce the number of reading assignments</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q36" id="q36_d" value="d">
+                            <label for="q36_d">d. Focus on literal comprehension instead</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q37">
+                    <span class="question-number">37</span>
+                    <span class="question-text">A teacher compares current semester assessment results with the previous semester to measure improvement. What type of data analysis is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q37" id="q37_a" value="a">
+                            <label for="q37_a">a. Cross-sectional Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q37" id="q37_b" value="b">
+                            <label for="q37_b">b. Longitudinal Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q37" id="q37_c" value="c">
+                            <label for="q37_c">c. Comparative Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q37" id="q37_d" value="d">
+                            <label for="q37_d">d. Trend Analysis</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q38">
+                    <span class="question-number">38</span>
+                    <span class="question-text">A teacher examines individual test items to determine which questions were answered correctly by high-performing students but missed by low-performing students. What is this called?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q38" id="q38_a" value="a">
+                            <label for="q38_a">a. Item Discrimination Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q38" id="q38_b" value="b">
+                            <label for="q38_b">b. Item Difficulty Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q38" id="q38_c" value="c">
+                            <label for="q38_c">c. Test Reliability Check</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q38" id="q38_d" value="d">
+                            <label for="q38_d">d. Score Validation</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q39">
+                    <span class="question-number">39</span>
+                    <span class="question-text">A teacher computes the percentage of students who answered each test item correctly to identify which items were too difficult. What statistical measure is being used?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q39" id="q39_a" value="a">
+                            <label for="q39_a">a. Item Discrimination Index</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q39" id="q39_b" value="b">
+                            <label for="q39_b">b. Item Difficulty Index</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q39" id="q39_c" value="c">
+                            <label for="q39_c">c. Standard Deviation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q39" id="q39_d" value="d">
+                            <label for="q39_d">d. Mean Score</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q40">
+                    <span class="question-number">40</span>
+                    <span class="question-text">After reviewing assessment data, a teacher organizes students into flexible groups based on their identified learning needs. What principle guides this practice?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q40" id="q40_a" value="a">
+                            <label for="q40_a">a. Differentiated Instruction</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q40" id="q40_b" value="b">
+                            <label for="q40_b">b. Ability Grouping</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q40" id="q40_c" value="c">
+                            <label for="q40_c">c. Tracking</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q40" id="q40_d" value="d">
+                            <label for="q40_d">d. Streaming</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q41">
+                    <span class="question-number">41</span>
+                    <span class="question-text">A teacher provides written feedback on student essays that identifies specific strengths and concrete steps for improvement. What type of feedback is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q41" id="q41_a" value="a">
+                            <label for="q41_a">a. Summative Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q41" id="q41_b" value="b">
+                            <label for="q41_b">b. Descriptive Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q41" id="q41_c" value="c">
+                            <label for="q41_c">c. Numerical Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q41" id="q41_d" value="d">
+                            <label for="q41_d">d. General Feedback</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q42">
+                    <span class="question-number">42</span>
+                    <span class="question-text">A teacher schedules one-on-one conferences with students to discuss their assessment results and set learning goals together. What assessment practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q42" id="q42_a" value="a">
+                            <label for="q42_a">a. Student-Led Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q42" id="q42_b" value="b">
+                            <label for="q42_b">b. Assessment as Learning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q42" id="q42_c" value="c">
+                            <label for="q42_c">c. Peer Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q42" id="q42_d" value="d">
+                            <label for="q42_d">d. Self-Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q43">
+                    <span class="question-number">43</span>
+                    <span class="question-text">A teacher uses a learning management system to automatically generate performance reports that track student progress over time. What is the primary benefit of this practice?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q43" id="q43_a" value="a">
+                            <label for="q43_a">a. It replaces the need for teacher observation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q43" id="q43_b" value="b">
+                            <label for="q43_b">b. It provides real-time, organized data for timely instructional decisions</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q43" id="q43_c" value="c">
+                            <label for="q43_c">c. It eliminates the need for parent conferences</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q43" id="q43_d" value="d">
+                            <label for="q43_d">d. It reduces student anxiety about grades</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q44">
+                    <span class="question-number">44</span>
+                    <span class="question-text">A teacher analyzes assessment data and discovers that students perform better on hands-on tasks than on written tests. What conclusion can be drawn?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q44" id="q44_a" value="a">
+                            <label for="q44_a">a. Written tests are ineffective</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q44" id="q44_b" value="b">
+                            <label for="q44_b">b. Students may have different learning preferences and demonstration abilities</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q44" id="q44_c" value="c">
+                            <label for="q44_c">c. The teacher should eliminate written tests</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q44" id="q44_d" value="d">
+                            <label for="q44_d">d. Students are not studying enough</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q45">
+                    <span class="question-number">45</span>
+                    <span class="question-text">A teacher asks students to reflect on their own assessment results and identify their own areas for growth. What approach is being used?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q45" id="q45_a" value="a">
+                            <label for="q45_a">a. Self-Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q45" id="q45_b" value="b">
+                            <label for="q45_b">b. Peer Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q45" id="q45_c" value="c">
+                            <label for="q45_c">c. Teacher Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q45" id="q45_d" value="d">
+                            <label for="q45_d">d. Portfolio Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q46">
+                    <span class="question-number">46</span>
+                    <span class="question-text">A teacher prepares a written report for parents that includes both numerical grades and narrative descriptions of student performance. What reporting approach is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q46" id="q46_a" value="a">
+                            <label for="q46_a">a. Numerical Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q46" id="q46_b" value="b">
+                            <label for="q46_b">b. Narrative Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q46" id="q46_c" value="c">
+                            <label for="q46_c">c. Integrated Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q46" id="q46_d" value="d">
+                            <label for="q46_d">d. Standards-Based Reporting</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q47">
+                    <span class="question-number">47</span>
+                    <span class="question-text">During a parent-teacher conference, a teacher begins by asking the parent about their observations of the child's learning at home. What communication principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q47" id="q47_a" value="a">
+                            <label for="q47_a">a. Active Listening</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q47" id="q47_b" value="b">
+                            <label for="q47_b">b. Collaborative Partnership</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q47" id="q47_c" value="c">
+                            <label for="q47_c">c. Parental Involvement</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q47" id="q47_d" value="d">
+                            <label for="q47_d">d. Two-way Communication</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q48">
+                    <span class="question-number">48</span>
+                    <span class="question-text">A teacher sends home a progress report that highlights both what the student has mastered and what they are still developing, using student work samples as evidence. What reporting practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q48" id="q48_a" value="a">
+                            <label for="q48_a">a. Summative Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q48" id="q48_b" value="b">
+                            <label for="q48_b">b. Evidence-Based Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q48" id="q48_c" value="c">
+                            <label for="q48_c">c. Standards-Based Grading</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q48" id="q48_d" value="d">
+                            <label for="q48_d">d. Mastery Reporting</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q49">
+                    <span class="question-number">49</span>
+                    <span class="question-text">A teacher is asked by a colleague to share another student's test results for comparison purposes. The teacher refuses. What ethical principle is being upheld?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q49" id="q49_a" value="a">
+                            <label for="q49_a">a. Professional Discretion</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q49" id="q49_b" value="b">
+                            <label for="q49_b">b. Confidentiality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q49" id="q49_c" value="c">
+                            <label for="q49_c">c. Privacy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q49" id="q49_d" value="d">
+                            <label for="q49_d">d. Academic Integrity</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q50">
+                    <span class="question-number">50</span>
+                    <span class="question-text">A teacher redesigns a classroom test after realizing that the questions were culturally biased and disadvantaged students from certain backgrounds. What ethical practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q50" id="q50_a" value="a">
+                            <label for="q50_a">a. Cultural Responsiveness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q50" id="q50_b" value="b">
+                            <label for="q50_b">b. Fairness and Equity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q50" id="q50_c" value="c">
+                            <label for="q50_c">c. Test Validation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q50" id="q50_d" value="d">
+                            <label for="q50_d">d. Inclusive Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q51">
+                    <span class="question-number">51</span>
+                    <span class="question-text">A teacher accidentally records a wrong grade for a student and immediately corrects it upon discovery, then informs the student. What ethical standard is upheld?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q51" id="q51_a" value="a">
+                            <label for="q51_a">a. Transparency</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q51" id="q51_b" value="b">
+                            <label for="q51_b">b. Accuracy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q51" id="q51_c" value="c">
+                            <label for="q51_c">c. Honesty</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q51" id="q51_d" value="d">
+                            <label for="q51_d">d. Accountability</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q52">
+                    <span class="question-number">52</span>
+                    <span class="question-text">A teacher includes students with disabilities in regular assessments but provides appropriate accommodations such as extended time. What principle is being applied?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q52" id="q52_a" value="a">
+                            <label for="q52_a">a. Inclusion</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q52" id="q52_b" value="b">
+                            <label for="q52_b">b. Equitable Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q52" id="q52_c" value="c">
+                            <label for="q52_c">c. Differentiated Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q52" id="q52_d" value="d">
+                            <label for="q52_d">d. Universal Design for Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q53">
+                    <span class="question-number">53</span>
+                    <span class="question-text">A teacher is offered a gift by a parent before report card conferences. The teacher politely declines. What professional ethics standard is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q53" id="q53_a" value="a">
+                            <label for="q53_a">a. Conflict of Interest Avoidance</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q53" id="q53_b" value="b">
+                            <label for="q53_b">b. Professional Boundaries</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q53" id="q53_c" value="c">
+                            <label for="q53_c">c. Integrity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q53" id="q53_d" value="d">
+                            <label for="q53_d">d. Objectivity</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q54">
+                    <span class="question-number">54</span>
+                    <span class="question-text">A teacher uses the same assessment criteria for all students but allows different ways for students to demonstrate learning (e.g., oral presentation instead of written essay). What approach is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q54" id="q54_a" value="a">
+                            <label for="q54_a">a. Differentiated Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q54" id="q54_b" value="b">
+                            <label for="q54_b">b. Flexible Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q54" id="q54_c" value="c">
+                            <label for="q54_c">c. Alternative Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q54" id="q54_d" value="d">
+                            <label for="q54_d">d. Universal Design for Learning</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q55">
+                    <span class="question-number">55</span>
+                    <span class="question-text">A teacher reflects on their own assessment practices by keeping a professional journal where they record what worked well and what needs improvement. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q55" id="q55_a" value="a">
+                            <label for="q55_a">a. Self-Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q55" id="q55_b" value="b">
+                            <label for="q55_b">b. Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q55" id="q55_c" value="c">
+                            <label for="q55_c">c. Action Research</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q55" id="q55_d" value="d">
+                            <label for="q55_d">d. Professional Development</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q56">
+                    <span class="question-number">56</span>
+                    <span class="question-text">A teacher participates in a professional learning community where colleagues collaboratively analyze student assessment data to improve teaching strategies. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q56" id="q56_a" value="a">
+                            <label for="q56_a">a. Collaborative Inquiry</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q56" id="q56_b" value="b">
+                            <label for="q56_b">b. Data-Driven Collaboration</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q56" id="q56_c" value="c">
+                            <label for="q56_c">c. Professional Learning Community</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q56" id="q56_d" value="d">
+                            <label for="q56_d">d. Peer Review</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q57">
+                    <span class="question-number">57</span>
+                    <span class="question-text">A teacher discusses a student's assessment results with the school principal without the parent's consent. What ethical guideline has been violated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q57" id="q57_a" value="a">
+                            <label for="q57_a">a. Confidentiality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q57" id="q57_b" value="b">
+                            <label for="q57_b">b. Privacy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q57" id="q57_c" value="c">
+                            <label for="q57_c">c. Professional Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q57" id="q57_d" value="d">
+                            <label for="q57_d">d. Informed Consent</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q58">
+                    <span class="question-number">58</span>
+                    <span class="question-text">A teacher ensures that all assessment materials are stored securely and only accessible to authorized personnel. What practice does this demonstrate?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q58" id="q58_a" value="a">
+                            <label for="q58_a">a. Data Security</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q58" id="q58_b" value="b">
+                            <label for="q58_b">b. Confidentiality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q58" id="q58_c" value="c">
+                            <label for="q58_c">c. Professional Responsibility</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q58" id="q58_d" value="d">
+                            <label for="q58_d">d. Record Management</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q59">
+                    <span class="question-number">59</span>
+                    <span class="question-text">A teacher provides feedback to students that focuses on the work rather than personal traits, saying 'This paragraph needs more supporting evidence' rather than 'You are lazy.' What principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q59" id="q59_a" value="a">
+                            <label for="q59_a">a. Constructive Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q59" id="q59_b" value="b">
+                            <label for="q59_b">b. Objective Feedback</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q59" id="q59_c" value="c">
+                            <label for="q59_c">c. Respectful Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q59" id="q59_d" value="d">
+                            <label for="q59_d">d. Professional Feedback</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q60">
+                    <span class="question-number">60</span>
+                    <span class="question-text">A teacher annually reviews and updates their assessment tools to ensure they align with current curriculum standards. What professional practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q60" id="q60_a" value="a">
+                            <label for="q60_a">a. Curriculum Alignment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q60" id="q60_b" value="b">
+                            <label for="q60_b">b. Continuous Improvement</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q60" id="q60_c" value="c">
+                            <label for="q60_c">c. Assessment Literacy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q60" id="q60_d" value="d">
+                            <label for="q60_d">d. Standards-Based Practice</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q61">
+                    <span class="question-number">61</span>
+                    <span class="question-text">A teacher mentors a new teacher on how to design fair and valid assessments. What professional role is the experienced teacher fulfilling?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q61" id="q61_a" value="a">
+                            <label for="q61_a">a. Instructional Coach</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q61" id="q61_b" value="b">
+                            <label for="q61_b">b. Mentor</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q61" id="q61_c" value="c">
+                            <label for="q61_c">c. Peer Reviewer</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q61" id="q61_d" value="d">
+                            <label for="q61_d">d. Professional Leader</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q62">
+                    <span class="question-number">62</span>
+                    <span class="question-text">A teacher collects and organizes evidence of student learning throughout the semester to support final grade decisions. What is this process called?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q62" id="q62_a" value="a">
+                            <label for="q62_a">a. Documentation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q62" id="q62_b" value="b">
+                            <label for="q62_b">b. Portfolio Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q62" id="q62_c" value="c">
+                            <label for="q62_c">c. Evidence Collection</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q62" id="q62_d" value="d">
+                            <label for="q62_d">d. Record Keeping</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q63">
+                    <span class="question-number">63</span>
+                    <span class="question-text">A teacher uses multiple assessment methods (quizzes, projects, presentations, portfolios) to get a comprehensive view of student learning. What principle is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q63" id="q63_a" value="a">
+                            <label for="q63_a">a. Triangulation of Data</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q63" id="q63_b" value="b">
+                            <label for="q63_b">b. Multiple Measures</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q63" id="q63_c" value="c">
+                            <label for="q63_c">c. Comprehensive Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q63" id="q63_d" value="d">
+                            <label for="q63_d">d. Balanced Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q64">
+                    <span class="question-number">64</span>
+                    <span class="question-text">A teacher analyzes assessment results from previous years to identify patterns and improve future instruction. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q64" id="q64_a" value="a">
+                            <label for="q64_a">a. Historical Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q64" id="q64_b" value="b">
+                            <label for="q64_b">b. Longitudinal Reflection</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q64" id="q64_c" value="c">
+                            <label for="q64_c">c. Data-Driven Planning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q64" id="q64_d" value="d">
+                            <label for="q64_d">d. Retrospective Review</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q65">
+                    <span class="question-number">65</span>
+                    <span class="question-text">A teacher reports student progress using a rubric that describes specific performance levels rather than just letter grades. What type of reporting is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q65" id="q65_a" value="a">
+                            <label for="q65_a">a. Standards-Based Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q65" id="q65_b" value="b">
+                            <label for="q65_b">b. Criterion-Referenced Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q65" id="q65_c" value="c">
+                            <label for="q65_c">c. Descriptive Reporting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q65" id="q65_d" value="d">
+                            <label for="q65_d">d. Rubric-Based Reporting</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q66">
+                    <span class="question-number">66</span>
+                    <span class="question-text">A teacher refuses to give a student extra points when asked because the student did not meet the stated criteria. What professional principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q66" id="q66_a" value="a">
+                            <label for="q66_a">a. Objectivity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q66" id="q66_b" value="b">
+                            <label for="q66_b">b. Fairness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q66" id="q66_c" value="c">
+                            <label for="q66_c">c. Integrity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q66" id="q66_d" value="d">
+                            <label for="q66_d">d. Consistency</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q67">
+                    <span class="question-number">67</span>
+                    <span class="question-text">A teacher regularly asks students for feedback on assessments to determine if the tasks were clear and fair. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q67" id="q67_a" value="a">
+                            <label for="q67_a">a. Student Voice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q67" id="q67_b" value="b">
+                            <label for="q67_b">b. Assessment Evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q67" id="q67_c" value="c">
+                            <label for="q67_c">c. Feedback Loop</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q67" id="q67_d" value="d">
+                            <label for="q67_d">d. Participatory Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q68">
+                    <span class="question-number">68</span>
+                    <span class="question-text">A teacher shares assessment results with students in a private conversation rather than announcing grades publicly. What ethical practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q68" id="q68_a" value="a">
+                            <label for="q68_a">a. Respect for Student Dignity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q68" id="q68_b" value="b">
+                            <label for="q68_b">b. Confidentiality</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q68" id="q68_c" value="c">
+                            <label for="q68_c">c. Privacy Protection</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q68" id="q68_d" value="d">
+                            <label for="q68_d">d. Professional Discretion</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q69">
+                    <span class="question-number">69</span>
+                    <span class="question-text">A teacher documents all accommodations provided to a student with an Individualized Education Program (IEP) during assessments. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q69" id="q69_a" value="a">
+                            <label for="q69_a">a. Legal Compliance</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q69" id="q69_b" value="b">
+                            <label for="q69_b">b. Documentation of Accommodations</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q69" id="q69_c" value="c">
+                            <label for="q69_c">c. Special Education Protocol</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q69" id="q69_d" value="d">
+                            <label for="q69_d">d. Equitable Practice</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q70">
+                    <span class="question-number">70</span>
+                    <span class="question-text">A teacher consults research articles on assessment best practices before redesigning their classroom tests. What professional practice is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q70" id="q70_a" value="a">
+                            <label for="q70_a">a. Evidence-Based Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q70" id="q70_b" value="b">
+                            <label for="q70_b">b. Research-Informed Teaching</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q70" id="q70_c" value="c">
+                            <label for="q70_c">c. Professional Inquiry</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q70" id="q70_d" value="d">
+                            <label for="q70_d">d. Academic Engagement</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q71">
+                    <span class="question-number">71</span>
+                    <span class="question-text">A teacher realizes they have been unconsciously giving more attention to high-performing students during assessments and makes a conscious effort to be equally attentive to all. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q71" id="q71_a" value="a">
+                            <label for="q71_a">a. Bias Recognition and Correction</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q71" id="q71_b" value="b">
+                            <label for="q71_b">b. Equity Awareness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q71" id="q71_c" value="c">
+                            <label for="q71_c">c. Self-Reflection</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q71" id="q71_d" value="d">
+                            <label for="q71_d">d. Fairness in Practice</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q72">
+                    <span class="question-number">72</span>
+                    <span class="question-text">A teacher explains to parents that their child is being assessed using alternative methods due to a learning disability, ensuring transparency about the process. What ethical principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q72" id="q72_a" value="a">
+                            <label for="q72_a">a. Transparency</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q72" id="q72_b" value="b">
+                            <label for="q72_b">b. Informed Consent</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q72" id="q72_c" value="c">
+                            <label for="q72_c">c. Parental Communication</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q72" id="q72_d" value="d">
+                            <label for="q72_d">d. Educational Equity</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q73">
+                    <span class="question-number">73</span>
+                    <span class="question-text">A teacher creates a digital portfolio system where students can upload their best work and track their own progress throughout the year. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q73" id="q73_a" value="a">
+                            <label for="q73_a">a. Digital Documentation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q73" id="q73_b" value="b">
+                            <label for="q73_b">b. Student Portfolio System</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q73" id="q73_c" value="c">
+                            <label for="q73_c">c. e-Portfolio</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q73" id="q73_d" value="d">
+                            <label for="q73_d">d. Digital Record Keeping</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q74">
+                    <span class="question-number">74</span>
+                    <span class="question-text">A teacher reviews their assessment practices at the end of each school year and sets goals for improvement in the next year. What professional practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q74" id="q74_a" value="a">
+                            <label for="q74_a">a. Annual Review</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q74" id="q74_b" value="b">
+                            <label for="q74_b">b. Goal Setting</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q74" id="q74_c" value="c">
+                            <label for="q74_c">c. Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q74" id="q74_d" value="d">
+                            <label for="q74_d">d. Professional Growth Planning</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q75">
+                    <span class="question-number">75</span>
+                    <span class="question-text">A teacher uses assessment data to identify school-wide trends and shares findings with administrators to inform curriculum decisions. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q75" id="q75_a" value="a">
+                            <label for="q75_a">a. School Improvement Planning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q75" id="q75_b" value="b">
+                            <label for="q75_b">b. Data-Driven Leadership</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q75" id="q75_c" value="c">
+                            <label for="q75_c">c. Assessment Literacy</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q75" id="q75_d" value="d">
+                            <label for="q75_d">d. Educational Research</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q76">
+                    <span class="question-number">76</span>
+                    <span class="question-text">A teacher ensures that assessment instructions are provided in both written and verbal formats to accommodate different learning needs. What principle is demonstrated?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q76" id="q76_a" value="a">
+                            <label for="q76_a">a. Universal Design for Learning</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q76" id="q76_b" value="b">
+                            <label for="q76_b">b. Accessibility</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q76" id="q76_c" value="c">
+                            <label for="q76_c">c. Differentiated Instruction</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q76" id="q76_d" value="d">
+                            <label for="q76_d">d. Inclusive Assessment</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q77">
+                    <span class="question-number">77</span>
+                    <span class="question-text">A teacher notices that a standardized test may not accurately measure the abilities of English Language Learners and advocates for additional assessment methods. What ethical stance is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q77" id="q77_a" value="a">
+                            <label for="q77_a">a. Advocacy for Equity</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q77" id="q77_b" value="b">
+                            <label for="q77_b">b. Cultural Responsiveness</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q77" id="q77_c" value="c">
+                            <label for="q77_c">c. Fair Assessment</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q77" id="q77_d" value="d">
+                            <label for="q77_d">d. Inclusive Practice</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q78">
+                    <span class="question-number">78</span>
+                    <span class="question-text">A teacher maintains a professional portfolio of their own assessment practices, student outcomes, and professional development activities. What is the purpose of this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q78" id="q78_a" value="a">
+                            <label for="q78_a">a. Performance Evaluation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q78" id="q78_b" value="b">
+                            <label for="q78_b">b. Professional Documentation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q78" id="q78_c" value="c">
+                            <label for="q78_c">c. Reflective Practice</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q78" id="q78_d" value="d">
+                            <label for="q78_d">d. Accountability</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q79">
+                    <span class="question-number">79</span>
+                    <span class="question-text">A teacher receives conflicting assessment data about a student from different sources and decides to gather more information before making instructional decisions. What practice is this?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q79" id="q79_a" value="a">
+                            <label for="q79_a">a. Data Triangulation</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q79" id="q79_b" value="b">
+                            <label for="q79_b">b. Comprehensive Analysis</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q79" id="q79_c" value="c">
+                            <label for="q79_c">c. Informed Decision Making</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q79" id="q79_d" value="d">
+                            <label for="q79_d">d. Evidence-Based Practice</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="question-block" id="q80">
+                    <span class="question-number">80</span>
+                    <span class="question-text">A teacher implements a peer assessment activity where students evaluate each other's work using a teacher-provided rubric. What is the primary educational benefit of this practice?</span>
+                    <div class="choices">
+                        <div class="choice">
+                            <input type="radio" name="q80" id="q80_a" value="a">
+                            <label for="q80_a">a. Reduced teacher workload</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q80" id="q80_b" value="b">
+                            <label for="q80_b">b. Development of critical thinking and self-assessment skills</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q80" id="q80_c" value="c">
+                            <label for="q80_c">c. Faster grading process</label>
+                        </div>
+                        <div class="choice">
+                            <input type="radio" name="q80" id="q80_d" value="d">
+                            <label for="q80_d">d. Improved social relationships</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="submit-section">
+                <button type="button" class="btn-submit" onclick="submitQuiz()">Submit Quiz</button>
+            </div>
+        </form>
+
+        <div class="result-section" id="resultSection">
+            <h2>Quiz Results</h2>
+            <div class="score-circle">
+                <span class="score-number" id="scoreNumber">0</span>
+                <span class="score-label">out of 80</span>
+            </div>
+            <p id="resultMessage">Great effort!</p>
+            <p id="studentResultInfo" style="margin-top: 15px; opacity: 0.9;"></p>
+        </div>
+
+        <div class="answer-key" id="answerKey">
+            <h2>Answer Key</h2>
+            <div class="key-grid" id="keyGrid">
+            </div>
+        </div>
+    </div>
+
+    <button class="scroll-top" id="scrollTop" onclick="scrollToTop()">&#8593;</button>
+
+    <script>
+        const answerKey = {
+            1: "b", 2: "c", 3: "d", 4: "d", 5: "b", 6: "a", 7: "b", 8: "b", 9: "d", 10: "d",
+            11: "b", 12: "c", 13: "a", 14: "c", 15: "b", 16: "c", 17: "a", 18: "a", 19: "c", 20: "b",
+            21: "d", 22: "d", 23: "b", 24: "a", 25: "d", 26: "b", 27: "b", 28: "c", 29: "a", 30: "b",
+            31: "b", 32: "b", 33: "b", 34: "b", 35: "b", 36: "b", 37: "b", 38: "a", 39: "b", 40: "a",
+            41: "b", 42: "b", 43: "b", 44: "b", 45: "a", 46: "c", 47: "d", 48: "b", 49: "b", 50: "b",
+            51: "b", 52: "b", 53: "a", 54: "d", 55: "b", 56: "c", 57: "a", 58: "b", 59: "b", 60: "b",
+            61: "b", 62: "a", 63: "b", 64: "c", 65: "b", 66: "a", 67: "b", 68: "b", 69: "b", 70: "a",
+            71: "a", 72: "a", 73: "c", 74: "c", 75: "b", 76: "a", 77: "a", 78: "c", 79: "c", 80: "b"
+        };
+
+        const form = document.getElementById('quizForm');
+        const progressBar = document.getElementById('progressBar');
+
+        form.addEventListener('change', updateProgress);
+
+        function updateProgress() {
+            const totalQuestions = 80;
+            let answered = 0;
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector('input[name="q' + i + '"]:checked');
+                if (selected) answered++;
+            }
+            const percentage = (answered / totalQuestions) * 100;
+            progressBar.style.width = percentage + '%';
+        }
+
+        function submitQuiz() {
+            const studentName = document.getElementById('studentName').value || 'Anonymous';
+            const studentSection = document.getElementById('studentSection').value || 'Not specified';
+
+            let score = 0;
+            let totalQuestions = 80;
+            let answered = 0;
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector('input[name="q' + i + '"]:checked');
+                const correctAnswer = answerKey[i];
+                const questionBlock = document.getElementById('q' + i);
+                const choices = questionBlock.querySelectorAll('.choice');
+
+                if (selected) {
+                    answered++;
+                    if (selected.value === correctAnswer) {
+                        score++;
+                        selected.parentElement.classList.add('selected-correct');
+                    } else {
+                        selected.parentElement.classList.add('selected-wrong');
+                    }
+                }
+
+                choices.forEach(function(choice) {
+                    const input = choice.querySelector('input');
+                    if (input.value === correctAnswer) {
+                        choice.classList.add('correct');
+                    }
+                });
+            }
+
+            if (answered === 0) {
+                alert('Please answer at least one question before submitting.');
+                return;
+            }
+
+            const allInputs = document.querySelectorAll('input[type="radio"]');
+            allInputs.forEach(function(input) { input.disabled = true; });
+
+            const submitBtn = document.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Quiz Submitted';
+
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.add('show');
+
+            const scoreNumber = document.getElementById('scoreNumber');
+            let currentScore = 0;
+            const animation = setInterval(function() {
+                if (currentScore >= score) {
+                    clearInterval(animation);
+                    scoreNumber.textContent = score;
+                } else {
+                    currentScore++;
+                    scoreNumber.textContent = currentScore;
+                }
+            }, 20);
+
+            const percentage = (score / totalQuestions) * 100;
+            let message = '';
+            if (percentage >= 90) {
+                message = 'Outstanding! Excellent work!';
+            } else if (percentage >= 80) {
+                message = 'Great job! Very good performance!';
+            } else if (percentage >= 70) {
+                message = 'Good effort! Keep studying!';
+            } else if (percentage >= 60) {
+                message = 'Fair attempt. More review needed!';
+            } else {
+                message = 'Keep practicing! You will improve!';
+            }
+
+            document.getElementById('resultMessage').textContent = message;
+            document.getElementById('studentResultInfo').textContent = 
+                studentName + ' | Section: ' + studentSection + ' | Score: ' + score + '/80 (' + percentage.toFixed(1) + '%) | Answered: ' + answered + '/80';
+
+            const answerKeySection = document.getElementById('answerKey');
+            answerKeySection.classList.add('show');
+
+            const keyGrid = document.getElementById('keyGrid');
+            keyGrid.innerHTML = '';
+
+            for (let i = 1; i <= totalQuestions; i++) {
+                const selected = document.querySelector('input[name="q' + i + '"]:checked');
+                const correctAnswer = answerKey[i];
+                const isCorrect = selected && selected.value === correctAnswer;
+
+                const keyItem = document.createElement('div');
+                keyItem.className = 'key-item';
+                if (selected) {
+                    keyItem.classList.add(isCorrect ? 'correct-answer' : 'wrong-answer');
+                }
+
+                const userAnswer = selected ? selected.value.toUpperCase() : '-';
+                const statusIcon = selected ? (isCorrect ? '&#10003;' : '&#10007;') : '&#9675;';
+
+                const color = isCorrect ? '#28a745' : (selected ? '#dc3545' : '#6c757d');
+
+                keyItem.innerHTML = 
+                    '<span class="q-num">Q' + i + '</span><br>' +
+                    '<span class="q-ans">Correct: ' + correctAnswer.toUpperCase() + '</span><br>' +
+                    '<small style="color: ' + color + '">' +
+                    'Your: ' + userAnswer + ' ' + statusIcon +
+                    '</small>';
+                keyGrid.appendChild(keyItem);
+            }
+
+            resultSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        window.onscroll = function() {
+            const scrollTop = document.getElementById('scrollTop');
+            if (document.body.scrollTop > 300 || document.documentElement.scrollTop > 300) {
+                scrollTop.classList.add('show');
+            } else {
+                scrollTop.classList.remove('show');
+            }
+        };
+
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
